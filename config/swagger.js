@@ -13,7 +13,7 @@ const options = {
 
     servers: [
       {
-        url: "http://localhost:6090",
+        url: "https://personal-capstone-project.onrender.com",
       },
     ],
 
