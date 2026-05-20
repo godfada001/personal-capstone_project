@@ -82,5 +82,66 @@ router.post("/login", login);
  *         description: User profile retrieved
  */
 router.get("/profile", protect, getProfile);
+/**
+ * @swagger
+ * tags:
+ *   name: Profile
+ *   description: User profile management endpoints
+ */
+
+
+/**
+ * @swagger
+ * /api/users/profile:
+ *   put:
+ *     summary: Update user profile
+ *     description: Update the authenticated user's profile information
+ *     tags: [Profile]
+ *     security:
+ *       - bearerAuth: []
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               firstName:
+ *                 type: string
+ *                 example: Daniel
+ *               lastName:
+ *                 type: string
+ *                 example: Enyinnaya
+ *               phone:
+ *                 type: string
+ *                 example: 08012345678
+ *               dob:
+ *                 type: string
+ *                 example: 2000-09-08
+ *     responses:
+ *       200:
+ *         description: Profile updated successfully
+ *       401:
+ *         description: Unauthorized
+ */
+router.put("/profile", protect, updateProfile);
+
+
+/**
+ * @swagger
+ * /api/users/profile:
+ *   delete:
+ *     summary: Delete user profile
+ *     description: Delete the authenticated user's account
+ *     tags: [Profile]
+ *     security:
+ *       - bearerAuth: []
+ *     responses:
+ *       200:
+ *         description: User profile deleted successfully
+ *       401:
+ *         description: Unauthorized
+ */
+router.delete("/profile", protect, deleteProfile);
 
 export default router;
